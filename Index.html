@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#2e7d32">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>ZampaPassi - Cammina, Risparmia, Aiuta</title>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 0; }
+    body { background-color: #eef2f5; color: #222; display: flex; justify-content: center; min-height: 100vh; }
+    .app { width: 100%; max-width: 430px; background: #fff; min-height: 100vh; display: flex; flex-direction: column; box-shadow: 0 0 25px rgba(0,0,0,0.08); }
+    header { background: linear-gradient(135deg, #1b5e20, #43a047); color: white; padding: 22px 20px; border-radius: 0 0 26px 26px; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; }
+    header h1 { font-size: 21px; }
+    .streak-badge { background: rgba(255,255,255,0.22); padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: bold; }
+    .balance-box { background: rgba(255,255,255,0.16); padding: 14px 16px; border-radius: 18px; display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
+    .points { font-size: 30px; font-weight: 800; }
+    main { flex: 1; padding: 18px; overflow-y: auto; padding-bottom: 85px; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 18px; padding: 18px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+    .btn { width: 100%; padding: 15px; border: none; border-radius: 14px; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.2s; display: block; text-align: center; text-decoration: none; }
+    .btn-primary { background: #2e7d32; color: white; }
+    .btn-danger { background: #d32f2f; color: white; }
+    .btn-bonus { background: #ff8f00; color: white; margin-top: 10px; }
+    .btn-secondary { background: #e8f5e9; color: #1b5e20; margin-top: 8px; }
+    .btn:active { transform: scale(0.98); }
+    .walk-stats { display: flex; justify-content: space-around; margin: 18px 0; text-align: center; }
+    .stat-val { font-size: 24px; font-weight: bold; color: #1b5e20; }
+    .stat-lbl { font-size: 12px; color: #666; }
+    .bonus-box { display: none; background: #fff8e1; border: 1px solid #ffe082; border-radius: 16px; padding: 16px; margin-bottom: 14px; text-align: center; }
+    .offer-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #f0f0f0; }
+    .offer-item:last-child { border-bottom: none; }
+    .badge { background: #fff3e0; color: #e65100; padding: 4px 8px; border-radius: 8px; font-size: 12px; font-weight: bold; }
+    .invite-box { background: #f1f8e9; border: 1px dashed #43a047; padding: 14px; border-radius: 14px; text-align: center; margin-top: 10px; }
+    .code { font-size: 20px; font-weight: bold; letter-spacing: 2px; color: #1b5e20; margin: 6px 0; }
+    nav { display: flex; border-top: 1px solid #e5e7eb; background: #fff; padding: 8px 0; position: fixed; bottom: 0; width: 100%; max-width: 430px; }
+    nav button { flex: 1; background: none; border: none; font-size: 11px; color: #666; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    nav button.active { color: #2e7d32; font-weight: bold; }
+    nav span { font-size: 20px; }
+    .toast { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); background: #222; color: #fff; padding: 12px 20px; border-radius: 24px; font-size: 14px; display: none; z-index: 100; text-align: center; width: 85%; max-width: 360px; }
+    input[type="file"] { display: none; }
+    .history-row { display: flex; justify-content: space-between; font-size: 14px; padding: 9px 0; border-bottom: 1px solid #f0f0f0; }
+  </style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<div class="app">
+  <header>
+    <div class="top-bar">
+      <h1>🐾 ZampaPassi</h1>
+      <div class="streak-badge">🔥 <span id="streak">3</span> giorni di fila</div>
+    </div>
+    <div class="balance-box">
+      <div>
+        <div style="font-size: 11px; opacity: 0.9;">SALDO ZAMPE</div>
+        <div class="points"><span id="pts">320</span> 🐾</div>
+      </div>
+      <div style="text-align: right;">
+        <div style="font-size: 14px;">Valore: <strong id="eur">3,20 €</strong></div>
+        <div style="font-size: 11px; opacity: 0.85;">Bonus attivo: <strong>x1.5</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. PASSEGGIATA -->
+    <div id="tab-walk" class="section active">
+      <div class="card" style="text-align: center;">
+        <div style="font-size: 46px; margin-bottom: 6px;">🦮</div>
+        <h2 style="font-size: 18px;">Passeggiata Quotidiana</h2>
+        <p style="font-size: 13px; color: #555; margin-top: 4px;">Avvia quando esci con il cane per accumulare Zampe.</p>
+        
+        <div class="walk-stats">
+          <div>
+            <div class="stat-val" id="timer">00:00</div>
+            <div class="stat-lbl">Tempo</div>
+          </div>
+          <div>
+            <div class="stat-val" id="km">0.00</div>
+            <div class="stat-lbl">Km stimati</div>
+          </div>
+          <div>
+            <div class="stat-val" id="live-pts">+0</div>
+            <div class="stat-lbl">Zampe</div>
+          </div>
+        </div>
+
+        <button id="walk-btn" class="btn btn-primary" onclick="toggleWalk()">▶️ Inizia Passeggiata</button>
+      </div>
+
+      <!-- RIQUADRO BONUS SELFIE FINE GIRO -->
+      <div id="selfie-bonus-box" class="bonus-box">
+        <div style="font-size: 32px; margin-bottom: 4px;">📸🐶</div>
+        <h3 style="font-size: 16px; color: #e65100;">Sei uscito con il tuo amico?</h3>
+        <p style="font-size: 13px; color: #555; margin: 6px 0 12px;">Scatta una foto veloce al tuo animale (facoltativa) per ricevere subito <strong>+20 Zampe extra!</strong></p>
+        <label for="pet-selfie-input" class="btn btn-bonus">📸 Scatta foto e prendi +20 🐾</label>
+        <input type="file" id="pet-selfie-input" accept="image/*" capture="environment" onchange="claimSelfieBonus(event)">
+        <button onclick="dismissBonus()" style="background:none; border:none; color:#777; font-size:12px; margin-top:10px; text-decoration:underline; cursor:pointer;">Salta per questa volta</button>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size: 15px; margin-bottom: 4px;">🤝 Invita un amico al parco</h3>
+        <p style="font-size: 13px; color: #555;">Condividi il tuo codice: ricevete entrambi <strong>+200 Zampe</strong>.</p>
+        <div class="invite-box">
+          <div style="font-size: 11px; color: #555;">IL TUO CODICE</div>
+          <div class="code">ZAMPA2026</div>
+          <button class="btn btn-secondary" style="padding: 10px; font-size: 14px;" onclick="copyCode()">📋 Copia e condividi su WhatsApp</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. SCONTRINO -->
+    <div id="tab-scan" class="section">
+      <div class="card" style="text-align: center;">
+        <div style="font-size: 46px; margin-bottom: 8px;">🧾</div>
+        <h2 style="font-size: 18px;">Carica Scontrino</h2>
+        <p style="font-size: 13px; color: #555; margin: 6px 0 16px;">Grazie alla tua serie positiva, i tuoi scontrini valgono <strong>+50% di punti extra!</strong></p>
+        <label for="receipt-input" class="btn btn-primary">📸 Scatta foto allo scontrino</label>
+        <input type="file" id="receipt-input" accept="image/*" capture="environment" onchange="processReceipt(event)">
+      </div>
+
+      <div class="card">
+        <h3 style="font-size: 15px; margin-bottom: 8px;">Attività recenti</h3>
+        <div id="history-list">
+          <div class="history-row"><span>Passeggiata mattutina (25 min)</span><strong style="color:#2e7d32;">+70 🐾</strong></div>
+          <div class="history-row"><span>Scontrino crocchette 12kg</span><strong style="color:#2e7d32;">+150 🐾</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. OFFERTE -->
+    <div id="tab-offers" class="section">
+      <div class="card">
+        <h2 style="font-size: 17px; margin-bottom: 4px;">🏷️ Offerte & Punti Doppi</h2>
+        <p style="font-size: 13px; color: #666; margin-bottom: 12px;">Risparmia sui prodotti abituali e ottieni Zampe extra.</p>
+        
+        <div class="offer-item">
+          <div>
+            <strong>Crocchette Monge Pollo 12kg</strong><br>
+            <span style="font-size: 13px; color: #555;">38,90 € (Sconto -15%)</span>
+          </div>
+          <div style="text-align: right;">
+            <span class="badge">+150 🐾</span><br>
+            <a href="https://amazon.it" target="_blank" style="font-size: 12px; color: #2e7d32; font-weight: bold; text-decoration: none;">Acquista →</a>
+          </div>
+        </div>
+
+        <div class="offer-item">
+          <div>
+            <strong>Lettiera Agglomerante 20L</strong><br>
+            <span style="font-size: 13px; color: #555;">16,50 € (Sconto -20%)</span>
+          </div>
+          <div style="text-align: right;">
+            <span class="badge">+100 🐾</span><br>
+            <a href="https://zooplus.it" target="_blank" style="font-size: 12px; color: #2e7d32; font-weight: bold; text-decoration: none;">Acquista →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. PREMI E DONAZIONI -->
+    <div id="tab-rewards" class="section">
+      <div class="card">
+        <h2 style="font-size: 17px; margin-bottom: 4px;">🎁 Usa le tue Zampe</h2>
+        <p style="font-size: 13px; color: #666; margin-bottom: 12px;">Scegli un buono per te o aiuta un rifugio.</p>
+        
+        <div class="card" style="background: #f9fafb;">
+          <strong>Buono Regalo Amazon 5 €</strong>
