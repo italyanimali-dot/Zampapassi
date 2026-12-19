@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#2e7d32">
+<title>ZampaPassi</title>
+<style>
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;margin:0;padding:0}
+body{background:#eef2f5;color:#222;display:flex;justify-content:center;min-height:100vh}
+.app{width:100%;max-width:430px;background:#fff;min-height:100vh;display:flex;flex-direction:column}
+header{background:linear-gradient(135deg,#1b5e20,#43a047);color:#fff;padding:22px 20px;border-radius:0 0 26px 26px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.streak{background:rgba(255,255,255,.22);padding:6px 12px;border-radius:20px;font-size:13px;font-weight:700}
+.bal{background:rgba(255,255,255,.16);padding:14px 16px;border-radius:18px;display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.pts{font-size:30px;font-weight:800}
+main{flex:1;padding:18px;padding-bottom:85px}
+.sec{display:none}.sec.active{display:block}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:18px;padding:18px;margin-bottom:14px}
+.btn{width:100%;padding:15px;border:none;border-radius:14px;font-size:16px;font-weight:700;cursor:pointer;display:block;text-align:center;text-decoration:none}
+.btn-g{background:#2e7d32;color:#fff}.btn-r{background:#d32f2f;color:#fff}.btn-o{background:#ef6c00;color:#fff;margin-top:10px}.btn-s{background:#e8f5e9;color:#1b5e20;margin-top:8px}
+.stats{display:flex;justify-content:space-around;margin:18px 0;text-align:center}
+.val{font-size:24px;font-weight:700;color:#1b5e20}.lbl{font-size:12px;color:#666}
+.bonus{display:none;background:#fff8e1;border:1px solid #ffe082;border-radius:16px;padding:16px;margin-bottom:14px;text-align:center}
+.item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #f0f0f0}
+.badge{background:#fff3e0;color:#e65100;padding:4px 8px;border-radius:8px;font-size:12px;font-weight:700}
+.inv{background:#f1f8e9;border:1px dashed #43a047;padding:14px;border-radius:14px;text-align:center;margin-top:10px}
+nav{display:flex;border-top:1px solid #e5e7eb;background:#fff;padding:8px 0;position:fixed;bottom:0;width:100%;max-width:430px}
+nav button{flex:1;background:none;border:none;font-size:11px;color:#666;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button.active{color:#2e7d32;font-weight:700}
+.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:12px 20px;border-radius:24px;font-size:14px;display:none;z-index:100;text-align:center;width:85%;max-width:360px}
+input[type=file]{display:none}
+.row{display:flex;justify-content:space-between;font-size:14px;padding:9px 0;border-bottom:1px solid #f0f0f0}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div class="app">
+<header>
+<div class="top"><h1>🐾 ZampaPassi</h1><div class="streak">🔥 <span id="st">3</span> giorni</div></div>
+<div class="bal">
+<div><div style="font-size:11px">SALDO ZAMPE</div><div class="pts"><span id="pt">320</span> 🐾</div></div>
+<div style="text-align:right"><div style="font-size:14px">Valore: <strong id="eu">3,20 €</strong></div><div style="font-size:11px">Bonus: <strong>x1.5</strong></div></div>
+</div>
+</header>
+<main>
+<div id="t-walk" class="sec active">
+<div class="card" style="text-align:center">
+<div style="font-size:44px">🦮</div>
+<h2 style="font-size:18px">Passeggiata Quotidiana</h2>
+<div class="stats">
+<div><div class="val" id="tm">00:00</div><div class="lbl">Tempo</div></div>
+<div><div class="val" id="km">0.00</div><div class="lbl">Km</div></div>
+<div><div class="val" id="lp">+0</div><div class="lbl">Zampe</div></div>
+</div>
+<button id="wbtn" type="button" class="btn btn-g">▶️ Inizia Passeggiata</button>
+</div>
+<div id="bbox" class="bonus">
+<h3 style="font-size:16px;color:#e65100">📸 Foto fine giro (+20 🐾)</h3>
+<p style="font-size:13px;color:#555;margin:6px 0">Scatta una foto al tuo animale per un bonus extra!</p>
+<label for="sfile" class="btn btn-o">📸 Scatta foto (+20 🐾)</label>
+<input type="file" id="sfile" accept="image/*" capture="environment">
+<button id="skip" type="button" style="background:none;border:none;color:#777;font-size:12px;margin-top:10px;text-decoration:underline">Salta</button>
+</div>
+<div class="card">
+<h3 style="font-size:15px">🤝 Invita un amico (+200 🐾)</h3>
+<div class="inv">
+<div style="font-size:20px;font-weight:700;color:#1b5e20;margin:4px 0">ZAMPA2026</div>
+<button id="shbtn" type="button" class="btn btn-s" style="padding:10px;font-size:14px">📤 Condividi su WhatsApp</button>
+</div>
+</div>
+</div>
+<div id="t-scan" class="sec">
+<div class="card" style="text-align:center">
+<div style="font-size:44px">🧾</div>
+<h2 style="font-size:18px;margin-bottom:12px">Carica Scontrino (+50% bonus)</h2>
+<label for="rfile" class="btn btn-g">📸 Scatta foto allo scontrino</label>
+<input type="file" id="rfile" accept="image/*" capture="environment">
+</div>
+<div class="card"><h3 style="font-size:15px;margin-bottom:8px">Attività recenti</h3><div id="hist"><div class="row"><span>Passeggiata mattutina</span><strong style="color:#2e7d32">+70 🐾</strong></div></div></div>
+</div>
+<div id="t-off" class="sec">
+<div class="card">
+<h2 style="font-size:17px;margin-bottom:10px">🏷️ Offerte & Punti Doppi</h2>
+<div class="item"><div><strong>Crocchette Monge 12kg</strong><br><span style="font-size:13px;color:#555">38,90 € (-15%)</span></div><div style="text-align:right"><span class="badge">+150 🐾</span><br><a href="https://amazon.it" target="_blank" style="font-size:12px;color:#2e7d32;font-weight:700">Vedi →</a></div></div>
+<div class="item"><div><strong>Lettiera 20L</strong><br><span style="font-size:13px;color:#555">16,50 € (-20%)</span></div><div style="text-align:right"><span class="badge">+100 🐾</span><br><a href="https://zooplus.it" target="_blank" style="font-size:12px;color:#2e7d32;font-weight:700">Vedi →</a></div></div>
+</div>
+</div>
+<div id="t-rew" class="sec">
+<div class="card">
+<h2 style="font-size:17px;margin-bottom:10px">🎁 Usa le tue Zampe</h2>
+<div class="card" style="background:#f9fafb"><strong>Buono Amazon 5 €</strong><p style="font-size:13px;color:#555;margin:4px 0 10px">500 Zampe</p><button type="button" class="btn btn-g rbtn" data-c="500" data-n="Buono Amazon 5 €">Riscatta (500 🐾)</button></div>
+<div class="card" style="background:#fff8e1"><strong>🐶 Dona 2 kg cibo al canile</strong><p style="font-size:13px;color:#555;margin:4px 0 10px">250 Zampe</p><button type="button" class="btn btn-o rbtn" data-c="250" data-n="Donazione 2 kg cibo">Dona ora (250 🐾)</button></div>
+</div>
+</div>
+</main>
+<nav>
+<button type="button" class="nbtn active" data-t="walk"><span style="font-size:20px">🦮</span>Cammina</button>
+<button type="button" class="nbtn" data-t="scan"><span style="font-size:20px">🧾</span>Scontrino</button>
+<button type="button" class="nbtn" data-t="off"><span style="font-size:20px">🏷️</span>Offerte</button>
+<button type="button" class="nbtn" data-t="rew"><span style="font-size:20px">🎁</span>Premi</button>
+</nav>
+</div>
+<script>
+let pts=parseInt(localStorage.getItem('zp_p'))||320,st=parseInt(localStorage.getItem('zp_s'))||3,w=false,sec=0,iv=null;
+function ui(){document.getElementById('pt').innerText=pts;document.getElementById('st').innerText=st;document.getElementById('eu').innerText=(pts/100).toFixed(2).replace('.',',')+' €';localStorage.setItem('zp_p',pts);localStorage.setItem('zp_s',st)}
+function msg(t){const e=document.getElementById('toast');e.innerText=t;e.style.display='block';setTimeout(()=>e.style.display='none',3000)}
+function addH(l,p){const d=document.createElement('div');d.className='row';d.innerHTML='<span>'+l+'</span><strong style="color:#2e7d32">+'+p+' 🐾</strong>';document.getElementById('hist').prepend(d)}
+document.querySelectorAll('.nbtn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.nbtn').forEach(x=>x.classList.remove('active'));document.getElementById('t-'+b.dataset.t).classList.add('active');b.classList.add('active')});
+document.getElementById('wbtn').onclick=function(){if(!w){w=true;sec=0;document.getElementById('bbox').style.display='none';this.innerText='⏹️ Termina e Riscatta';this.className='btn btn-r';msg('🐾 Passeggiata avviata!');iv=setInterval(()=>{sec++;document.getElementById('tm').innerText=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');document.getElementById('km').innerText=(sec*0.0014).toFixed(2);document.getElementById('lp').innerText='+'+Math.max(10,Math.floor(sec/10)*5)},1000)}else{w=false;clearInterval(iv);const e=Math.max(15,Math.floor(sec/10)*5);pts+=e;st++;ui();addH('Passeggiata ('+document.getElementById('tm').innerText+')',e);this.innerText='▶️ Inizia Passeggiata';this.className='btn btn-g';document.getElementById('tm').innerText='00:00';document.getElementById('km').innerText='0.00';document.getElementById('lp').innerText='+0';document.getElementById('bbox').style.display='block';msg('🎉 +'+e+' Zampe guadagnate!')}};
+document.getElementById('sfile').onchange=e=>{if(e.target.files.length){pts+=20;ui();addH('Foto passeggiata 📸',20);document.getElementById('bbox').style.display='none';msg('🐶 +20 Zampe extra!')}};
+document.getElementById('skip').onclick=()=>document.getElementById('bbox').style.display='none';
+document.getElementById('rfile').onchange=e=>{if(e.target.files.length){msg('⏳ Lettura scontrino...');setTimeout(()=>{pts+=180;ui();addH('Scontrino caricato',180);msg('✅ +180 Zampe!')},1200)}};
+document.querySelectorAll('.rbtn').forEach(b=>b.onclick=()=>{const c=parseInt(b.dataset.c);if(pts<c)return msg('❌ Ti mancano '+(c-pts)+' Zampe');pts-=c;ui();msg('🎉 Confermato: '+b.dataset.n)});
+Usa il codice con cautela.
+document.getElementById('shbtn').onclick=()=>{const t='🐾 Prova ZampaPassi! Usa il codice ZAMPA2026: '+location.href;if(navigator.share)navigator.share({title:'ZampaPassi',text:t});else window.open('whatsapp.com)};
+ui();
+
+
