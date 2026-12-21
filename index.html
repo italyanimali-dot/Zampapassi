@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#2e7d32">
+<title>ZampaPassi</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif;margin:0;padding:0}
+body{background:#eef2f5;color:#222;display:flex;justify-content:center}
+.app{width:100%;max-width:430px;background:#fff;min-height:100vh;padding-bottom:75px}
+header{background:linear-gradient(135deg,#1b5e20,#43a047);color:#fff;padding:18px;border-radius:0 0 22px 22px}
+.flx{display:flex;justify-content:space-between;align-items:center}
+.st{background:rgba(255,255,255,.22);padding:4px 10px;border-radius:16px;font-size:13px;font-weight:700}
+.bal{background:rgba(255,255,255,.16);padding:12px;border-radius:14px;margin-top:10px}
+.pts{font-size:26px;font-weight:800}
+main{padding:14px}
+.sec{display:none}.sec.active{display:block}
+.cd{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px;margin-bottom:10px}
+.btn{width:100%;padding:13px;border:none;border-radius:11px;font-size:15px;font-weight:700;cursor:pointer;display:block;text-align:center;text-decoration:none}
+.g{background:#2e7d32;color:#fff}.r{background:#d32f2f;color:#fff}.o{background:#ef6c00;color:#fff;margin-top:8px}.s{background:#e8f5e9;color:#1b5e20;margin-top:8px}
+.sts{display:flex;justify-content:space-around;margin:14px 0;text-align:center}
+.val{font-size:20px;font-weight:700;color:#1b5e20}.lbl{font-size:11px;color:#666}
+.bns{display:none;background:#fff8e1;border:1px solid #ffe082;border-radius:14px;padding:14px;margin-bottom:10px;text-align:center}
+.rw{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #f0f0f0;font-size:13px}
+.bdg{background:#fff3e0;color:#e65100;padding:3px 7px;border-radius:6px;font-size:11px;font-weight:700}
+.inv{background:#f1f8e9;border:1px dashed #43a047;padding:10px;border-radius:10px;text-align:center;margin-top:6px}
+nav{display:flex;border-top:1px solid #e5e7eb;background:#fff;padding:7px 0;position:fixed;bottom:0;width:100%;max-width:430px}
+nav button{flex:1;background:none;border:none;font-size:11px;color:#666;display:flex;flex-direction:column;align-items:center}
+nav button.active{color:#2e7d32;font-weight:700}
+.tst{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:9px 16px;border-radius:18px;font-size:13px;display:none;z-index:99;text-align:center;width:88%;max-width:340px}
+input[type=file]{display:none}
+</style>
+</head>
+<body>
+<div class="tst" id="tst"></div>
+<div class="app">
+<header>
+<div class="flx"><h1>🐾 ZampaPassi</h1><div class="st">🔥 <span id="st">3</span> gg</div></div>
+<div class="bal flx">
+<div><div style="font-size:10px">SALDO ZAMPE</div><div class="pts"><span id="pt">320</span> 🐾</div></div>
+<div style="text-align:right"><div style="font-size:13px">Valore: <strong id="eu">3,20 €</strong></div><div style="font-size:10px">GPS Reale Attivo</div></div>
+</div>
+</header>
+<main>
+<div id="t-walk" class="sec active">
+<div class="cd" style="text-align:center">
+<div style="font-size:36px">🦮</div>
+<h2 style="font-size:17px">Passeggiata GPS Reale</h2>
+<p id="gs" style="font-size:11px;color:#666;margin-top:3px">Pronto per rilevare i passi all'aperto</p>
+<div class="sts">
+<div><div class="val" id="tm">00:00</div><div class="lbl">Tempo</div></div>
+<div><div class="val" id="km">0.00</div><div class="lbl">Km Reali</div></div>
+<div><div class="val" id="lp">+0</div><div class="lbl">Zampe</div></div>
+</div>
+<button id="wb" type="button" class="btn g">▶️ Inizia Passeggiata</button>
+</div>
+<div id="bx" class="bns">
+<h3 style="font-size:15px;color:#e65100">📸 Foto fine giro (+20 🐾)</h3>
+<p style="font-size:12px;color:#555;margin:5px 0">Scatta una foto al tuo animale per il bonus!</p>
+<label for="sf" class="btn o">📸 Scatta foto (+20 🐾)</label>
+<input type="file" id="sf" accept="image/*" capture="environment">
+<button id="sk" type="button" style="background:none;border:none;color:#777;font-size:12px;margin-top:7px;text-decoration:underline">Salta</button>
+</div>
+<div class="cd">
+<h3 style="font-size:14px">🤝 Invita un amico (+200 🐾)</h3>
+<div class="inv">
+<div style="font-size:18px;font-weight:700;color:#1b5e20">ZAMPA2026</div>
+<button id="sb" type="button" class="btn s" style="padding:9px;font-size:13px">📋 Copia Codice Invito</button>
+</div>
+</div>
+</div>
+<div id="t-scan" class="sec">
+<div class="cd" style="text-align:center">
+<div style="font-size:36px">🧾</div>
+<h2 style="font-size:17px;margin-bottom:5px">Carica Scontrino (+50 🐾)</h2>
+<p style="font-size:11px;color:#666;margin-bottom:10px">Fotografa lo scontrino dei prodotti per animali</p>
+<label for="rf" class="btn g">📸 Scatta foto scontrino</label>
+<input type="file" id="rf" accept="image/*" capture="environment">
+</div>
+<div class="cd"><h3 style="font-size:14px;margin-bottom:5px">Attività recenti</h3><div id="hs"><div class="rw"><span>Passeggiata mattutina</span><strong style="color:#2e7d32">+70 🐾</strong></div></div></div>
+</div>
+<div id="t-off" class="sec">
+<div class="cd">
+<h2 style="font-size:16px;margin-bottom:6px">🏷️ Offerte & Punti Doppi</h2>
+<div class="rw"><div><strong>Crocchette Monge 12kg</strong><br><span style="font-size:11px;color:#555">38,90 € (-15%)</span></div><div style="text-align:right"><span class="bdg">+200 🐾</span><br><a href="https://amazon.it" target="_blank" style="font-size:11px;color:#2e7d32;font-weight:700">Acquista →</a></div></div>
+<div class="rw"><div><strong>Lettiera 20L</strong><br><span style="font-size:11px;color:#555">16,50 € (-20%)</span></div><div style="text-align:right"><span class="bdg">+200 🐾</span><br><a href="https://zooplus.it" target="_blank" style="font-size:11px;color:#2e7d32;font-weight:700">Acquista →</a></div></div>
+</div>
+</div>
+<div id="t-rew" class="sec">
+<div class="cd">
+<h2 style="font-size:16px;margin-bottom:6px">🎁 Usa le tue Zampe</h2>
+<div class="cd" style="background:#f9fafb"><strong>Buono Amazon 5 €</strong><p style="font-size:12px;color:#555;margin:3px 0 7px">500 Zampe</p><button type="button" class="btn g rb" data-c="500" data-n="Buono Amazon 5 €">Riscatta (500 🐾)</button></div>
+<div class="cd" style="background:#fff8e1"><strong>🐶 Dona 2 kg cibo canile</strong><p style="font-size:12px;color:#555;margin:3px 0 7px">250 Zampe</p><button type="button" class="btn o rb" data-c="250" data-n="Donazione 2 kg cibo">Dona ora (250 🐾)</button></div>
+</div>
+</div>
+</main>
+<nav>
+<button type="button" class="nb active" data-t="walk"><span style="font-size:18px">🦮</span>Cammina</button>
+<button type="button" class="nb" data-t="scan"><span style="font-size:18px">🧾</span>Scontrino</button>
+<button type="button" class="nb" data-t="off"><span style="font-size:18px">🏷️</span>Offerte</button>
+<button type="button" class="nb" data-t="rew"><span style="font-size:18px">🎁</span>Premi</button>
+</nav>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
